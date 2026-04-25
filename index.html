@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoFence — AI-powered modular air purification infrastructure</title>
+  <meta name="description" content="EcoFence is an AI-powered modular air purification infrastructure using moss bio-modules, environmental sensors and autonomous monitoring agents." />
+  <style>
+    :root{
+      --bg:#06110b; --bg2:#0a1c12; --card:rgba(255,255,255,.08); --line:rgba(255,255,255,.14);
+      --text:#f3fff6; --muted:rgba(243,255,246,.72); --soft:rgba(243,255,246,.55);
+      --green:#37f28b; --lime:#b8ff4d; --yellow:#ffd43b; --blue:#75d5ff; --shadow:0 30px 90px rgba(0,0,0,.36);
+      --radius:28px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 8%,rgba(55,242,139,.24),transparent 26%),radial-gradient(circle at 84% 20%,rgba(184,255,77,.16),transparent 24%),radial-gradient(circle at 50% 95%,rgba(117,213,255,.1),transparent 30%),linear-gradient(180deg,#06110b 0%,#0b1f15 52%,#07110c 100%);z-index:-3}
+    body:after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 85%);z-index:-2}
+    .orb{position:fixed;border-radius:999px;filter:blur(26px);opacity:.45;z-index:-1;pointer-events:none}.orb.one{width:260px;height:260px;background:#1ee985;left:-70px;top:150px}.orb.two{width:380px;height:380px;background:#b8ff4d;right:-170px;top:500px;opacity:.18}.orb.three{width:230px;height:230px;background:#65d6ff;left:55%;bottom:-90px;opacity:.16}
+    a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);background:rgba(6,17,11,.68);border-bottom:1px solid rgba(255,255,255,.08)}.navin{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}.logo{height:42px;width:42px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--lime));display:grid;place-items:center;box-shadow:0 12px 32px rgba(55,242,139,.22)}.logo svg{width:24px}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.navbtn{display:inline-flex;align-items:center;gap:8px;padding:12px 17px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.06);font-weight:700;font-size:14px}
+    .hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center;padding:74px 0 64px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid rgba(55,242,139,.25);background:rgba(55,242,139,.1);border-radius:999px;color:#cffff0;font-size:13px;font-weight:750;margin-bottom:22px}.pulse{width:8px;height:8px;background:var(--green);border-radius:99px;box-shadow:0 0 0 0 rgba(55,242,139,.7);animation:pulse 1.8s infinite}@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(55,242,139,0)}}h1{font-size:clamp(46px,7vw,88px);line-height:.96;letter-spacing:-.075em;margin:0;max-width:820px}.grad{background:linear-gradient(90deg,#fff,#b8ff4d 50%,#37f28b);-webkit-background-clip:text;color:transparent}.lead{font-size:20px;line-height:1.65;color:var(--muted);max-width:650px;margin:28px 0 0}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}.btn{padding:16px 22px;border-radius:18px;font-weight:850;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;transition:.25s transform,.25s background}.btn:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--green),var(--lime));color:#05120b;box-shadow:0 18px 46px rgba(55,242,139,.18)}.secondary{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px;max-width:610px}.stat{padding:18px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}.stat b{font-size:25px;display:block}.stat span{font-size:12px;color:var(--soft);margin-top:3px;display:block}
+    .stage{perspective:1300px;position:relative}.device{position:relative;transform-style:preserve-3d;animation:float 5.8s ease-in-out infinite}.device-card{border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));box-shadow:var(--shadow);border-radius:36px;padding:18px;transform:rotateX(7deg) rotateY(-13deg);backdrop-filter:blur(14px)}@keyframes float{50%{transform:translateY(-16px) rotateZ(1deg)}}.module{height:470px;border-radius:28px;background:linear-gradient(135deg,#d9ffe0,#22c55e 42%,#159447);padding:18px;position:relative;overflow:hidden;color:#052013}.module:before{content:"";position:absolute;inset:auto -10% -26% -10%;height:46%;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.45),transparent 55%);opacity:.55}.module-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;position:relative}.chip{font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.36);padding:8px 10px;border-radius:999px}.live{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800}.live:before{content:"";width:8px;height:8px;background:#0bf06d;border-radius:50%}.fence3d{height:215px;background:#e7ffe8;border-radius:24px;padding:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.09);transform:translateZ(30px)}.fence-inner{height:100%;display:grid;grid-template-columns:2fr 1.1fr;gap:12px}.moss{border:8px solid #7b8790;border-radius:12px;background-image:radial-gradient(circle at 10px 8px,#84cc16 0 6px,#166534 7px 14px,#22c55e 15px 20px,#14532d 21px);background-size:34px 34px;position:relative}.moss:before,.moss:after{content:"";position:absolute;background:#7b8790;border-radius:99px;left:6%;right:6%;height:9px;top:50%;transform:rotate(29deg)}.moss:after{transform:rotate(-29deg)}.tank{display:grid;gap:12px}.water{border-radius:16px;background:linear-gradient(180deg,#8be8ff,#2ea8ff);box-shadow:inset 0 0 18px rgba(255,255,255,.45)}.panel{border-radius:16px;background:#6b7280}.ports{position:absolute;left:38px;bottom:42px;display:flex;gap:9px}.port{width:22px;height:16px;background:white;border:3px solid #666;border-radius:3px}.monitor{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;position:relative}.metric{background:rgba(5,32,19,.84);color:white;border-radius:17px;padding:13px}.metric small{display:block;color:rgba(255,255,255,.55);font-size:10px;text-transform:uppercase;letter-spacing:.14em}.metric strong{display:block;margin-top:4px;font-size:18px}.node{position:absolute;width:78px;height:78px;border-radius:24px;background:linear-gradient(135deg,#082113,#134e2b);right:22px;top:82px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:grid;place-items:center;color:#80ffb8;transform:translateZ(64px);border:1px solid rgba(255,255,255,.18)}.node svg{width:33px}.caption{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
+    section{padding:88px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.kicker{color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.25em;font-size:12px}.h2{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.055em;margin:10px 0 0;max-width:800px}.sub{color:var(--muted);font-size:18px;line-height:1.65;max-width:560px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:26px;box-shadow:0 18px 60px rgba(0,0,0,.18);backdrop-filter:blur(14px);transition:.25s transform,.25s border-color;transform-style:preserve-3d}.card:hover{transform:translateY(-6px) rotateX(3deg);border-color:rgba(55,242,139,.38)}.ic{width:50px;height:50px;border-radius:18px;background:rgba(55,242,139,.13);display:grid;place-items:center;color:var(--green);margin-bottom:18px}.ic svg{width:26px}.card h3{font-size:20px;margin:0 0 10px}.card p{color:var(--muted);line-height:1.62;margin:0}.problem{background:linear-gradient(135deg,rgba(255,212,59,.12),rgba(255,255,255,.04));border-color:rgba(255,212,59,.21)}.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}.panel-big{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:36px;padding:34px;backdrop-filter:blur(14px);box-shadow:var(--shadow)}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.step{border-radius:24px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);padding:22px}.num{color:var(--green);font-weight:900;font-size:13px}.step h3{margin:12px 0 8px;font-size:22px}.step p{margin:0;color:var(--muted);line-height:1.58}.gallery{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.shot{position:relative;overflow:hidden;border-radius:30px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);min-height:260px;box-shadow:var(--shadow);transform-style:preserve-3d}.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:.55s transform;filter:saturate(1.04)}.shot:hover img{transform:scale(1.05)}.shot .tag{position:absolute;left:16px;bottom:16px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);padding:9px 12px;border-radius:999px;font-size:13px;font-weight:800}.gallery-side{display:grid;gap:18px}.traction-list{display:grid;gap:12px}.win{display:flex;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.06);padding:15px;border-radius:20px}.win:before{content:"✓";width:30px;height:30px;display:grid;place-items:center;border-radius:11px;background:var(--green);color:#05120b;font-weight:950}.founder{display:grid;grid-template-columns:1fr 1fr;gap:18px}.footer{padding:42px 0 30px}.footbox{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:30px;padding:24px}.mobile-menu{display:none}
+    @media(max-width:950px){.hero,.split,.gallery,.founder{grid-template-columns:1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}.links{display:none}.hero{padding-top:46px}.device-card{transform:none}.module{height:auto}.fence3d{height:230px}.section-head{display:block}.sub{margin-top:16px}.footbox{align-items:flex-start;flex-direction:column}}
+    @media(max-width:620px){.grid3,.grid4,.steps,.stats{grid-template-columns:1fr}.navbtn{display:none}h1{font-size:46px}.lead{font-size:17px}.hero{min-height:auto}.module{padding:12px;border-radius:24px}.fence-inner{grid-template-columns:1fr}.water{height:65px}.panel{height:100px}.node{display:none}.monitor{grid-template-columns:1fr}.section{padding:66px 0}}
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div><div class="orb three"></div>
+  <header class="nav">
+    <div class="wrap navin">
+      <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M19.5 4.5C11 4.8 5.4 9.8 4.4 18.8c5.8.5 12.5-2.5 15.1-14.3Z" fill="#05120b"/><path d="M5 19c3.6-4.6 7.7-7.6 12.7-9.3" stroke="#37f28b" stroke-width="2" stroke-linecap="round"/></svg></span><span>EcoFence</span></a>
+      <nav class="links"><a href="#problem">Problem</a><a href="#product">Product</a><a href="#ai">AI</a><a href="#gallery">Gallery</a><a href="#traction">Traction</a></nav>
+      <a class="navbtn" href="#contact">Portfolio ready →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> AI-powered modular air purification infrastructure</div>
+        <h1>Cleaner air, built directly into the <span class="grad">city.</span></h1>
+        <p class="lead">EcoFence is a climate tech system that combines moss bio-modules, automatic humidity control, environmental sensors and AI agents to purify and humidify urban air in real time.</p>
+        <div class="cta"><a class="btn primary" href="#product">Explore product</a><a class="btn secondary" href="#gallery">View prototype</a></div>
+        <div class="stats"><div class="stat"><b>MVP</b><span>working prototype built</span></div><div class="stat"><b>5+ yrs</b><span>entrepreneurship experience</span></div><div class="stat"><b>AI</b><span>monitoring and maintenance</span></div></div>
+      </div>
+      <div class="stage" aria-label="3D EcoFence module visualization">
+        <div class="device" id="tiltHero">
+          <div class="device-card">
+            <div class="module">
+              <div class="module-head"><div class="chip">EcoFence Module</div><div class="live">online</div></div>
+              <div class="fence3d">
+                <div class="fence-inner"><div class="moss" title="Moss filtration block"></div><div class="tank"><div class="water"></div><div class="panel"></div></div></div>
+              </div>
+              <div class="ports"><span class="port"></span><span class="port"></span></div>
+              <div class="node"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.5 8.5h15M6 15.5h12" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/></svg></div>
+              <div class="monitor"><div class="metric"><small>Humidity</small><strong>68%</strong></div><div class="metric"><small>Airflow</small><strong>Active</strong></div><div class="metric"><small>Service</small><strong>OK</strong></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Interactive 3D-style concept: moss filtration + water tank + sensor node.</p>
+      </div>
+    </section>
+
+    <section id="problem" class="wrap">
+      <div class="section-head"><div><div class="kicker">Problem</div><h2 class="h2">Cities need air-quality solutions that are local, modular and visible.</h2></div><p class="sub">Urban pollution is growing with transport and industrial activity. Many solutions are centralized, expensive or hard to integrate into everyday city infrastructure.</p></div>
+      <div class="grid3"><article class="card problem"><div class="ic">🌫️</div><h3>Polluted urban air</h3><p>People breathe air affected by transport emissions, industrial activity and dense city infrastructure.</p></article><article class="card problem"><div class="ic">🏙️</div><h3>Hard to deploy</h3><p>Traditional systems are often too centralized or costly to place across streets, parks and private spaces.</p></article><article class="card problem"><div class="ic">📉</div><h3>No real-time layer</h3><p>Cities need not only green objects, but monitored infrastructure with data and maintenance intelligence.</p></article></div>
+    </section>
+
+    <section id="product" class="wrap">
+      <div class="section-head"><div><div class="kicker">Solution</div><h2 class="h2">A modular bio-fence that cleans, humidifies and monitors the air.</h2></div><p class="sub">Each module can work alone or as part of a city-wide network. The structure can be installed near roads, buildings, parks and private properties.</p></div>
+      <div class="grid4"><article class="card"><div class="ic">🌿</div><h3>Moss filtration</h3><p>Moss acts as a natural bio-filter for air purification and humidity support.</p></article><article class="card"><div class="ic">💧</div><h3>Water system</h3><p>Automatic moisture control keeps moss above the required humidity level.</p></article><article class="card"><div class="ic">📡</div><h3>Sensor module</h3><p>Temperature, humidity and pressure data are collected from deployed units.</p></article><article class="card"><div class="ic">💡</div><h3>Urban utility</h3><p>Lighting and power modules make EcoFence useful as city infrastructure, not only decoration.</p></article></div>
+    </section>
+
+    <section id="ai" class="wrap">
+      <div class="split">
+        <div class="panel-big"><div class="kicker">AI Layer</div><h2 class="h2">Autonomous agents for performance and maintenance.</h2><p class="sub">EcoFence becomes more valuable as a network: AI agents analyze environmental data, optimize watering and filtration conditions, and predict service needs before failure.</p></div>
+        <div class="panel-big steps"><div class="step"><div class="num">01 / SENSE</div><h3>Collect data</h3><p>Modules track humidity, temperature, pressure and system health.</p></div><div class="step"><div class="num">02 / ANALYZE</div><h3>Read patterns</h3><p>Agents detect changes in environment and module performance.</p></div><div class="step"><div class="num">03 / OPTIMIZE</div><h3>Improve output</h3><p>The system recommends or triggers optimal hydration and operating modes.</p></div><div class="step"><div class="num">04 / MAINTAIN</div><h3>Predict service</h3><p>Maintenance becomes proactive, reducing downtime at scale.</p></div></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="wrap">
+      <div class="section-head"><div><div class="kicker">Prototype & Visuals</div><h2 class="h2">From concept to MVP and city integration.</h2></div><p class="sub">The project includes product diagrams, internal structure, electrical layout and deployment visualizations for streets and parks.</p></div>
+      <div class="gallery"><a class="shot" href="assets/slide-002.jpg" target="_blank"><img src="assets/slide-002.jpg" alt="EcoFence product diagram with moss, water tank and drainage system"><span class="tag">Product structure</span></a><div class="gallery-side"><a class="shot" href="assets/slide-005.jpg" target="_blank"><img src="assets/slide-005.jpg" alt="EcoFence integration in urban environment"><span class="tag">City integration</span></a><a class="shot" href="assets/slide-006.jpg" target="_blank"><img src="assets/slide-006.jpg" alt="EcoFence integration in park"><span class="tag">Park integration</span></a></div></div>
+    </section>
+
+    <section id="traction" class="wrap">
+      <div class="split">
+        <div><div class="kicker">Traction</div><h2 class="h2">More than an idea — already built, presented and recognized.</h2><p class="sub">EcoFence has progressed from educational concept to independent execution, MVP development, expert presentations and competition wins.</p></div>
+        <div class="panel-big traction-list"><div class="win">Working MVP prototype and 3D product model built.</div><div class="win">Presented at major conferences, including VDNH and national-level events.</div><div class="win">Recognized by educational, government and industry stakeholders.</div><div class="win">Winner / laureate of multiple entrepreneurship and innovation competitions.</div><div class="win">Solo founder continued the project after the original team stopped.</div></div>
+      </div>
+    </section>
+
+    <section id="founder" class="wrap">
+      <div class="founder"><article class="panel-big"><div class="kicker">Founder</div><h2 class="h2">Solo founder. Builder mindset.</h2><p class="sub">The project began in a team during an educational program. After the team chose not to continue, the founder took full ownership and independently moved EcoFence from concept to MVP.</p></article><article class="panel-big"><div class="kicker">Vision</div><h2 class="h2">A standard climate layer for cities.</h2><p class="sub">EcoFence aims to create a global network of modular, AI-powered climate infrastructure that improves air quality, gathers environmental data and makes urban environments healthier.</p></article></div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer wrap"><div class="footbox"><div><strong>EcoFence</strong><br><span style="color:var(--muted)">AI-powered modular air purification infrastructure</span></div><a class="btn primary" href="#top">Back to top</a></div></footer>
+
+  <script>
+    const hero = document.getElementById('tiltHero');
+    if(hero){
+      window.addEventListener('mousemove', (e)=>{
+        const x = (e.clientX / window.innerWidth - .5) * 12;
+        const y = (e.clientY / window.innerHeight - .5) * -10;
+        hero.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+      });
+    }
+    document.querySelectorAll('.card,.shot,.panel-big').forEach(el=>{
+      el.addEventListener('mousemove', e=>{
+        const r=el.getBoundingClientRect(); const x=e.clientX-r.left; const y=e.clientY-r.top;
+        el.style.setProperty('--mx', x+'px'); el.style.setProperty('--my', y+'px');
+      });
+    });
+  </script>
+</body>
+</html>
